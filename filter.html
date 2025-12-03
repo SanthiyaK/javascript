@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .product {
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+    }
+    .filter-box {
+      margin-bottom: 20px;
+    }
+    label {
+      margin-right: 10px;
+    }
+    input {
+      margin-right: 20px;
+      padding: 5px;
+    }
+    button {
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Product List</h2>
+
+  <!-- Filter Section -->
+  <div class="filter-box">
+    <label>Min Price: <input type="number" id="minPrice" placeholder="e.g. 5000"></label>
+    <label>Max Price: <input type="number" id="maxPrice" placeholder="e.g. 20000"></label>
+    <button onclick="filterProducts()">Search</button>
+    <button onclick="resetProducts()">Reset</button>
+  </div>
+
+  <!-- Product Display -->
+  <div id="productList"></div>
+
+  <script>
+    // Array of products
+    const products = [
+      { name: "Laptop", price: 75000 },
+      { name: "Mobile", price: 25000 },
+      { name: "Headphones", price: 2000 },
+      { name: "Keyboard", price: 1500 },
+      { name: "Smartwatch", price: 12000 },
+      { name: "Monitor", price: 18000 }
+    ];
+
+    // Function to display products
+    const displayProducts = (items) => {
+      const productList = document.getElementById("productList");
+      productList.innerHTML = ""; // clear old list
+      if (items.length === 0) {
+        productList.innerHTML = "<p>No products found in this range.</p>";
+        return;
+      }
+      items.forEach(item => {
+        productList.innerHTML += `
+          <div class="product">
+            <strong>${item.name}</strong> - ₹${item.price}
+          </div>
+        `;
+      });
+    };
+
+    // Filter products by price range
+    const filterProducts = () => {
+      const min = parseInt(document.getElementById("minPrice").value) || 0;
+      const max = parseInt(document.getElementById("maxPrice").value) || Infinity;
+      const filtered = products.filter(p => p.price >= min && p.price <= max);
+      displayProducts(filtered);
+    };
+
+    // Reset back to all products
+    const resetProducts = () => {
+      document.getElementById("minPrice").value = "";
+      document.getElementById("maxPrice").value = "";
+      displayProducts(products);
+    };
+
+    // Show all products initially
+    displayProducts(products);
+  </script>
+</body>
+</html>

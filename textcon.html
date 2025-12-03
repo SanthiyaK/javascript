@@ -1,0 +1,28 @@
+ <!DOCTYPE html>
+<html>
+<body>
+
+<p id="p1">Visible Text</p>
+<p id="p2" style="display:none;">Hidden Text</p>
+
+<script>
+  let visible = document.getElementById("p1");
+  let hidden = document.getElementById("p2");
+
+ console.log("innerText visible:", visible.innerText);     
+// Output: "Visible Text" ✅ because it's visible
+
+console.log("textContent visible:", visible.textContent); 
+// Output: "Visible Text" ✅ same as above (since it's visible anyway)
+
+console.log("innerText hidden:", hidden.innerText);       
+// Output: "" ❌ empty, because CSS hides it → user cannot see it
+
+console.log("textContent hidden:", hidden.textContent);   
+// Output: "Hidden Text" ✅ because text is still inside HTML, even though hidden
+
+</script>
+
+</body>
+</html>
+

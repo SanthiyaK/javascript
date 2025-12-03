@@ -1,0 +1,51 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>appendChild Example</title>
+</head>
+<body>
+  <h1>Hello, DOM!</h1>
+
+  <script>
+    // Create a <p> element
+    let para = document.createElement("p");
+
+    // Add text inside <p>
+    para.innerText = "I'm from appendChild";
+
+    // Append <p> to body
+    document.body.appendChild(para);
+
+    // Another way (shortcut: append)
+    // document.body.append(para);
+  </script>
+</body>
+</html>
+ -->
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>append Example</title>
+</head>
+<body>
+  <h1>append() Example</h1>
+
+  <script>
+    // Create a <p> element
+    let p = document.createElement("p");
+    p.innerText = "Paragraph";
+
+    // Create a <span> element
+    let span = document.createElement("span");
+    span.innerText = "Span element";
+
+    // Append multiple things at once (elements + text)
+    document.body.append(p, span, " - and some text!");
+  </script>
+</body>
+</html> 

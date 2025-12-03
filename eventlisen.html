@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<!-- Button Example -->
+<button id="myBtn">Click Me</button>
+
+<!-- Box Example -->
+<div id="box" style="width:100px; height:100px; background-color:blue;"></div>
+
+<!-- Input Example -->
+<input type="text" id="myInput" placeholder="Type something..." />
+
+<script>
+  // ---------------- Button Click Event ----------------
+  let button = document.getElementById("myBtn");
+
+  // 1. Simple click listener
+  button.addEventListener("click", function () {
+    alert("Button clicked!");
+  });
+
+  // 2. Named function
+  function sayHello() {
+    console.log("Hello!");
+  }
+
+  // Add event listener with named function
+  button.addEventListener("click", sayHello);
+
+  // Remove event listener
+  button.removeEventListener("click", sayHello);
+
+  // ---------------- Mouse Event ----------------
+  let box = document.getElementById("box");
+  box.addEventListener("mouseover", function () {
+    box.style.backgroundColor = "green";
+  });
+
+  // ---------------- Keyboard Event ----------------
+  let input = document.getElementById("myInput");
+  input.addEventListener("keydown", function (event) {
+    console.log("Key pressed: " + event.key);
+  });
+</script>
+
+</body>
+</html>
